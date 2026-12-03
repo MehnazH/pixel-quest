@@ -15,9 +15,12 @@ web development with an engaging arcade experience.
 
 ## 🚀 Live Demo
 
-- Frontend: Coming soon
-- Backend API: Coming soon
+- [🎮 Play PIXEL QUEST](https://pixel-quest-psi-one.vercel.app/)
+- [⚙️ Backend API](https://pixel-quest-api.onrender.com)
+- [💚 API Health Check](https://pixel-quest-api.onrender.com/api/health)
 
+Note: The backend is hosted on Render's free tier.
+Initial requests may take longer due to cold starts.
 ---
 
 ## ✨ Features
@@ -90,7 +93,7 @@ Players advance one level for every 500 XP earned.
 - Nodemon
 - npm
 
-### Planned Deployment
+### Deployment
 
 - Vercel — Frontend
 - Render — Backend
