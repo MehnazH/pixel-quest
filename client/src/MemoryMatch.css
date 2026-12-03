@@ -1,0 +1,332 @@
+
+/* =========================
+   MEMORY MATCH GAME
+========================= */
+
+.memory-page {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: radial-gradient(
+    circle,
+    #281749,
+    #090a0f 70%
+  );
+}
+
+/* Game Container */
+
+.memory-container {
+  width: 100%;
+  max-width: 600px;
+  background: #13141c;
+  border: 1px solid #373143;
+  border-radius: 16px;
+  padding: 35px;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 0 45px #9b4dff12;
+}
+
+/* Game Heading */
+
+.memory-label {
+  color: #b4ff39;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.memory-container h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(23px, 5vw, 35px);
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.memory-container h1 span {
+  color: #b4ff39;
+}
+
+.memory-subtitle {
+  color: #9999a5;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 15px 0 25px;
+}
+
+/* XP Rewards Guide */
+
+.memory-container .pq-xp-guide {
+  margin: 25px 0;
+}
+
+/* Game Statistics */
+
+.memory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.memory-stats > div {
+  background: #20212c;
+  padding: 15px 5px;
+  border: 1px solid #33333d;
+  border-radius: 8px;
+}
+
+.memory-stats p {
+  color: #9999a5;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.memory-stats strong {
+  color: #b4ff39;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(15px, 4vw, 22px);
+  white-space: nowrap;
+}
+
+/* Memory Card Grid */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Memory Cards */
+
+.memory-card {
+  aspect-ratio: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #252039;
+  border: 1px solid #6940a1;
+  color: #9b6aff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(22px, 5vw, 35px);
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 8px;
+  transition:
+    transform .2s,
+    background .2s,
+    border-color .2s,
+    box-shadow .2s;
+}
+
+.memory-card:hover:not(:disabled) {
+  border-color: #b4ff39;
+  transform: scale(1.04);
+  box-shadow: 0 0 15px #b4ff3915;
+}
+
+.memory-card:focus-visible {
+  outline: 2px solid #b4ff39;
+  outline-offset: 3px;
+}
+
+.memory-card:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.memory-card-symbol {
+  display: block;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Flipped Cards */
+
+.memory-card.flipped {
+  background: #3a245e;
+  border-color: #b4ff39;
+  color: white;
+}
+
+.memory-card.flipped .memory-card-symbol {
+  animation: memoryFlip .2s ease;
+}
+
+/* Matched Cards */
+
+.memory-card.matched {
+  background: #20371b;
+  border-color: #b4ff39;
+  box-shadow: 0 0 15px #b4ff3925;
+  cursor: default;
+}
+
+.memory-card.matched .memory-card-symbol {
+  animation: memoryMatch .35s ease;
+}
+
+/* Victory Message */
+
+.memory-victory {
+  margin-top: 25px;
+  padding: 20px;
+  background: #20371b;
+  border: 1px solid #b4ff39;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #b4ff3915;
+  animation: memoryVictory .4s ease;
+}
+
+.memory-victory h2 {
+  color: #b4ff39;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+}
+
+.memory-victory p {
+  color: #ddd;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Restart Button */
+
+.memory-restart {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: transparent;
+  color: #b4ff39;
+  border: 1px solid #b4ff39;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition:
+    background .2s,
+    color .2s,
+    box-shadow .2s;
+}
+
+.memory-restart:hover:not(:disabled) {
+  background: #b4ff39;
+  color: #090a0f;
+  box-shadow: 0 0 20px #b4ff3922;
+}
+
+.memory-restart:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.memory-restart:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+/* Animations */
+
+@keyframes memoryFlip {
+  from {
+    transform: scale(.6);
+    opacity: .4;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes memoryMatch {
+  0% {
+    transform: scale(.8);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes memoryVictory {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  .memory-page {
+    padding: 30px 15px;
+  }
+
+  .memory-container {
+    padding: 20px 15px;
+  }
+
+  .memory-grid {
+    gap: 8px;
+  }
+
+  .memory-stats {
+    gap: 6px;
+  }
+
+  .memory-stats > div {
+    padding: 12px 3px;
+  }
+
+  .memory-stats p {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .memory-card {
+    border-radius: 6px;
+  }
+
+  .memory-victory h2 {
+    font-size: 17px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card,
+  .memory-restart {
+    transition: none;
+  }
+
+  .memory-card.flipped .memory-card-symbol,
+  .memory-card.matched .memory-card-symbol,
+  .memory-victory {
+    animation: none;
+  }
+
+  .memory-card:hover:not(:disabled) {
+    transform: none;
+  }
+}

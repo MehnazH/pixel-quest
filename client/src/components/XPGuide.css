@@ -1,0 +1,239 @@
+
+/* =========================
+   PIXEL QUEST XP GUIDE
+========================= */
+
+.pq-xp-guide {
+  width: 100%;
+  margin: 25px auto;
+  text-align: left;
+  background: linear-gradient(
+    135deg,
+    #15151f,
+    #101019
+  );
+  border: 1px solid #a78bfa44;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color .25s;
+}
+
+.pq-xp-guide:hover {
+  border-color: #a78bfa88;
+}
+
+/* Toggle Header */
+
+.pq-xpg-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px;
+  background: transparent;
+  border: none;
+  color: #f5f5f5;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.pq-xpg-toggle:hover {
+  background: #a78bfa08;
+}
+
+.pq-xpg-toggle:focus-visible {
+  outline: 2px solid #b4ff39;
+  outline-offset: -3px;
+}
+
+.pq-xpg-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pq-xpg-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  font-size: 23px;
+  background: #b4ff3910;
+  border: 1px solid #b4ff3933;
+  border-radius: 9px;
+}
+
+.pq-xpg-heading strong {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  color: #b4ff39;
+  letter-spacing: 1px;
+}
+
+.pq-xpg-heading small {
+  display: block;
+  margin-top: 6px;
+  color: #a78bfa;
+  font-size: 11px;
+}
+
+.pq-xpg-arrow {
+  font-size: 28px;
+  color: #a78bfa;
+  line-height: 1;
+  transition: transform .25s;
+}
+
+.pq-xpg-arrow.expanded {
+  transform: rotate(180deg);
+}
+
+/* Expanded Content */
+
+.pq-xpg-content {
+  padding: 0 18px 20px;
+  animation: pqGuideAppear .3s ease;
+}
+
+.pq-xpg-content[hidden] {
+  display: none;
+}
+
+.pq-xpg-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #aaaab5;
+  padding: 15px 0;
+  border-top: 1px solid #292936;
+}
+
+/* XP Reward Rows */
+
+.pq-xpg-rewards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 10px 0 20px;
+}
+
+.pq-xpg-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.pq-xpg-info span {
+  color: #d5d5df;
+  font-size: 12px;
+}
+
+.pq-xpg-info strong {
+  color: #b4ff39;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pq-xpg-info strong.pq-xpg-zero {
+  color: #92929d;
+}
+
+/* XP Progress Bars */
+
+.pq-xpg-track {
+  height: 6px;
+  width: 100%;
+  background: #292936;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pq-xpg-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #8b5cf6,
+    #b4ff39
+  );
+  border-radius: 20px;
+}
+
+/* Level Information */
+
+.pq-xpg-footer {
+  padding: 15px;
+  background: #a78bfa08;
+  border: 1px solid #a78bfa22;
+  border-radius: 8px;
+}
+
+.pq-xpg-footer p {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.pq-xpg-footer small {
+  display: block;
+  color: #92929d;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+@keyframes pqGuideAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 550px) {
+  .pq-xpg-toggle {
+    padding: 14px;
+  }
+
+  .pq-xpg-content {
+    padding: 0 14px 15px;
+  }
+
+  .pq-xpg-heading strong {
+    font-size: 10px;
+  }
+
+  .pq-xpg-heading small {
+    font-size: 10px;
+  }
+
+  .pq-xpg-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-xpg-content {
+    animation: none;
+  }
+
+  .pq-xpg-arrow,
+  .pq-xp-guide {
+    transition: none;
+  }
+}
